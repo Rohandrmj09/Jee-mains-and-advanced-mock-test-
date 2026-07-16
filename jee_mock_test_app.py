@@ -36,7 +36,7 @@ st.markdown("""
     .marked { background-color: #7b1fa2; color: white; border-radius: 50%; text-align: center; display: inline-block; width: 35px; height: 35px; line-height: 35px; margin: 4px; font-weight: bold; }
     .not-visited { background-color: #eeeeee; color: black; border-radius: 5px; text-align: center; display: inline-block; width: 35px; height: 35px; line-height: 35px; margin: 4px; font-weight: bold; border: 1px solid #ccc; }
     </style>
-""", unsafe_allowed_html=True)
+""", unsafe_allow_html=True)
 
 # Session state initialization for holding test state
 if 'test_started' not in st.session_state:
@@ -65,7 +65,7 @@ if 'correct_answers' not in st.session_state:
     for i in range(81, 91):
         st.session_state.correct_answers[i] = str(random.randint(10, 99))
 
-st.markdown("<div class='test-header'><h1>JEE MAINS & ADVANCED ACTIVE TEST PORTAL</h1></div>", unsafe_allowed_html=True)
+st.markdown("<div class='test-header'><h1>JEE MAINS & ADVANCED ACTIVE TEST PORTAL</h1></div>", unsafe_allow_html=True)
 
 # App Sidebar for Setup & PDF Upload
 with st.sidebar:
@@ -126,7 +126,7 @@ if st.session_state.test_started and not st.session_state.test_submitted:
         if st.session_state.status[q_num] == 'Not Visited':
             st.session_state.status[q_num] = 'Not Answered'
             
-        st.markdown(f"<div class='question-box'><h3>Question {q_num}</h3><p>Refer to your uploaded PDF for Question {q_num}. Mark your option below:</p></div>", unsafe_allowed_html=True)
+        st.markdown(f"<div class='question-box'><h3>Question {q_num}</h3><p>Refer to your uploaded PDF for Question {q_num}. Mark your option below:</p></div>", unsafe_allow_html=True)
         
         # Is it a Numerical or MCQs? (For JEE Mains, Q21-30 in each subject are usually numerical)
         is_numerical = False
@@ -179,14 +179,14 @@ if st.session_state.test_started and not st.session_state.test_submitted:
 
     # Right Sidebar - JEE Question Grid Palette
     with main_cols[1]:
-        st.markdown("<div class='status-panel'><h4>📌 Question Palette</h4>", unsafe_allowed_html=True)
+        st.markdown("<div class='status-panel'><h4>📌 Question Palette</h4>", unsafe_allow_html=True)
         
         # Render Palette Indicators
         pi_cols = st.columns(4)
-        with pi_cols[0]: st.markdown("<span class='answered'>0</span> Answered", unsafe_allowed_html=True)
-        with pi_cols[1]: st.markdown("<span class='not-answered'>0</span> Not Ans", unsafe_allowed_html=True)
-        with pi_cols[2]: st.markdown("<span class='marked'>0</span> Marked", unsafe_allowed_html=True)
-        with pi_cols[3]: st.markdown("<span class='not-visited'>0</span> Unvisited", unsafe_allowed_html=True)
+        with pi_cols[0]: st.markdown("<span class='answered'>0</span> Answered", unsafe_allow_html=True)
+        with pi_cols[1]: st.markdown("<span class='not-answered'>0</span> Not Ans", unsafe_allow_html=True)
+        with pi_cols[2]: st.markdown("<span class='marked'>0</span> Marked", unsafe_allow_html=True)
+        with pi_cols[3]: st.markdown("<span class='not-visited'>0</span> Unvisited", unsafe_allow_html=True)
         
         st.write("")
         
@@ -207,7 +207,7 @@ if st.session_state.test_started and not st.session_state.test_submitted:
                     st.session_state.current_question = i
                     st.rerun()
                     
-        st.markdown("</div>", unsafe_allowed_html=True)
+        st.markdown("</div>", unsafe_allow_html=True)
         
         st.write("")
         st.divider()
